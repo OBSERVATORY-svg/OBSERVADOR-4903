@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archivo 004 · Encuentra la señal</title>
+<meta name="claude:search" content="Juego de acertijos interactivo en español inspirado en Cicada 3301. Ocho expedientes con código binario, morse, latín, cifrado César y teclado multitap; cada clave abre el siguiente. Estilo de archivo secreto en terminal oscura.">
+<style>
+:root{--bg:#0e1210;--panel:#151b17;--line:#2a352e;--ink:#d9e4d6;--dim:#7f9084;--acc:#e8b84a;--ok:#6fcf8f;--bad:#e5645a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#ecefe6;--panel:#f8faf3;--line:#bcc6b6;--ink:#1d2a20;--dim:#58695c;--acc:#8a5a00;--ok:#1f7a42;--bad:#b3261e;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0e1210;--panel:#151b17;--line:#2a352e;--ink:#d9e4d6;--dim:#7f9084;--acc:#e8b84a;--ok:#6fcf8f;--bad:#e5645a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Courier New",ui-monospace,Menlo,monospace}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 1.6rem/1.2 Georgia,"Times New Roman",serif;margin:8px 0 4px;letter-spacing:.02em}
+.sub{color:var(--dim);margin:0 0 20px;font-size:.9rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+nav button{flex:1 1 56px;min-width:56px;background:var(--panel);color:var(--dim);border:1px solid var(--line);padding:10px 0;font:inherit;cursor:pointer}
+nav button.on{color:var(--acc);border-color:var(--acc)}
+nav button.done{color:var(--ok)}
+nav button:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px}
+.tag{color:var(--acc);font-size:.85rem;margin:0}
+h2{font:700 1.3rem/1.3 Georgia,serif;margin:4px 0 12px}
+.cipher{background:var(--bg);border:1px dashed var(--line);padding:14px;margin:14px 0;overflow-x:auto;color:var(--acc);font-size:1.05rem;word-break:break-word;white-space:pre-wrap;line-height:1.8}
+.lat{font:italic 1.15rem/1.6 Georgia,serif;color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:14px}
+input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px;font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.go{background:var(--acc);color:#14110a;border:0;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+.ghost{background:none;border:0;color:var(--dim);text-decoration:underline;font:inherit;cursor:pointer;padding:12px 0 0}
+.msg{min-height:1.6em;margin:10px 0 0;font-size:.95rem}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{color:var(--dim);font-size:.9rem;margin-top:6px}
+.log{margin-top:22px;color:var(--dim);font-size:.85rem}
+.log b{color:var(--ok);font-weight:400}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Archivo 004</h1>
+<p class="sub">Ocho expedientes. Cada clave abre el siguiente.</p>
+<nav id="nav" aria-label="Expedientes"></nav>
+<section class="card" id="card"></section>
+<p class="log" id="log"></p>
+<button class="ghost" id="reset" type="button">Reiniciar progreso</button>
+</main>
+<script>
+var D=[
+{t:"Binario",h:"Cada grupo de 8 dígitos es una letra en ASCII.",c:"01001100 01010101 01011000",a:["lux"],k:"LUX",i:"Bienvenido, agente. La primera puerta es la más sencilla. Lee lo que dice la máquina."},
+{t:"Latín",h:"Es una sombra. Puedes responder en latín, español o inglés.",c:"<span class='lat'>Sequor te semper in sole,\nsed in nocte pereo.\nQuid sum?</span>",a:["umbra","sombra","shadow"],k:"UMBRA",i:"Un acertijo de los antiguos. La respuesta es una sola palabra."},
+{t:"Morse",h:"El punto es corto y la raya es larga. La barra separa palabras.",c:"-... ..- ... -.-. .-  /  . .-..  /  . -.-. ---",a:["eco"],k:"ECO",i:"Alguien dejó un mensaje en la frecuencia equivocada. Escucha bien."},
+{t:"Teclado antiguo",h:"Piensa en un móvil antiguo: 333 son tres pulsaciones de la tecla 3. La barra separa letras y el espacio separa palabras.",c:"333/444/66/3 8/44/33 7777/444/4/66/2/555",a:["find the signal","signal"],k:"FIND THE SIGNAL",i:"Este mensaje se escribió pulsando teclas. Descífralo."},
+{t:"César",h:"Julio César desplazaba las letras 3 posiciones. Aquí hay que volver atrás. La clave es la primera palabra.",c:"<span class='lat'>WHPSXV IXJLW</span>",a:["tempus"],k:"TEMPUS",i:"Latín otra vez, pero ahora oculto por un cifrado."},
+{t:"Binario y Morse",h:"El binario se convierte en texto, y ese texto está escrito en puntos y rayas.",c:"00101101 00101110 00100000 00101101 00101101 00101101 00100000 00101101 00101110 00101110 00101101",a:["nox"],k:"NOX",i:"Dos capas. Quita la primera y tendrás algo que ya conoces."},
+{t:"Oculto",h:"Mira cómo empieza cada línea.",c:"Frío es el silencio de esta sala.\nAhora nadie escucha, pero todo se registra.\nRecuerda cada paso que diste hasta aquí.\nOtros intentaron llegar y se perdieron.",a:["faro"],k:"FARO",i:"El mensaje no está en lo que dice el texto."},
+{t:"Final",h:"Las siete claves, en orden. En el 004 basta con la última palabra.",c:"Has reunido siete claves.\nEscríbelas en orden, separadas por espacios.",a:["lux umbra eco signal tempus nox faro","lux umbra eco find the signal tempus nox faro"],k:"",i:"Última puerta. Todo lo que has descifrado apunta a un solo lugar."}
+];
+var n=0,cur=0;
+try{n=Math.min(8,parseInt(localStorage.getItem("exp004"))||0)}catch(e){}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function save(){try{localStorage.setItem("exp004",n)}catch(e){}}
+function nav(){var h="";for(var j=0;j<8;j++){var l=j>n;h+='<button type="button" data-j="'+j+'" class="'+(j==cur?"on ":"")+(j<n?"done":"")+'"'+(l?" disabled":"")+'>'+(l?"🔒":"00"+(j+1))+'</button>'}
+document.getElementById("nav").innerHTML=h;
+document.getElementById("log").innerHTML=n?"Claves obtenidas: "+D.slice(0,Math.min(n,7)).filter(function(d){return d.k}).map(function(d){return "<b>"+d.k+"</b>"}).join(", "):"";}
+function show(j){cur=j;var d=D[j];
+if(j==7&&n>=8){document.getElementById("card").innerHTML='<p class="tag">Expediente 008 · Resuelto</p><h2>¿Crees que esto era el final? HAHAHA</h2><p class="hint" style="font-size:.75rem;margin-top:28px">Todavía falta. Tómale captura y mándalo al grupo de WhatsApp.</p><p class="hint" style="font-size:.75rem"><a href="https://claude.ai/artifact/ALbGyqYE38GDkJAdUXUbez" style="color:var(--dim)">👁</a></p>';nav();return}
+var done=j<n;
+document.getElementById("card").innerHTML='<p class="tag">Expediente 00'+(j+1)+' · '+d.t+(done?" · Resuelto":"")+'</p><h2>'+d.i+'</h2><div class="cipher">'+d.c+'</div>'+
+'<div class="row"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la clave" aria-label="Clave"'+(done?' value="'+d.k+'"':"")+'><button class="go" id="ok" type="button">Probar</button></div><p class="msg" id="msg"></p><button class="ghost" id="hb" type="button">Ver pista</button><p class="hint" id="hint"></p>';
+document.getElementById("ok").onclick=chk;
+document.getElementById("ans").onkeydown=function(e){if(e.key==="Enter")chk()};
+document.getElementById("hb").onclick=function(){document.getElementById("hint").textContent=d.h};
+nav()}
+function chk(){var d=D[cur],v=norm(document.getElementById("ans").value),m=document.getElementById("msg");
+var good=d.a.some(function(x){return norm(x)===v});
+if(good&&v){m.className="msg ok";if(cur==n){n++;save()}
+if(cur<7){m.textContent="Clave correcta. Expediente 00"+(cur+2)+" desbloqueado.";nav();setTimeout(function(){show(cur+1)},1200)}else{show(7)}}
+else{m.className="msg bad";m.textContent="Clave incorrecta. Revisa el cifrado e inténtalo de nuevo.";var c=document.getElementById("card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}}
+document.getElementById("nav").onclick=function(e){var b=e.target.closest("button");if(b&&!b.disabled)show(+b.dataset.j)};
+document.getElementById("reset").onclick=function(){n=0;save();show(0)};
+show(Math.min(n,7));
+</script>
+</body>
+</html>
