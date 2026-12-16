@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>0BsERVAdoR ERROR 2,19</title>
+<meta name="claude:search" content="Juego de acertijos en español, continuación de un archivo secreto inspirado en Cicada 3301. Una pantalla de error glitch con expedientes 007 a 014 que mezclan morse, braille, hexadecimal y latín. Cada clave abre el siguiente. Estética de terminal oscura roja.">
+<style>
+:root{--bg:#0b0a0a;--panel:#141111;--line:#3a2626;--ink:#e6dcd8;--dim:#8f7c78;--acc:#ff4d55;--ok:#6fcf8f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f1ebe8;--panel:#faf6f4;--line:#cdb8b3;--ink:#2a1c1a;--dim:#6e5a56;--acc:#b3121c;--ok:#1f7a42;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0b0a0a;--panel:#141111;--line:#3a2626;--ink:#e6dcd8;--dim:#8f7c78;--acc:#ff4d55;--ok:#6fcf8f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Courier New",ui-monospace,Menlo,monospace}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{position:relative;font:700 1.7rem/1.2 "Courier New",monospace;color:var(--acc);margin:8px 0 4px;letter-spacing:.04em;animation:gl 3s infinite steps(1)}
+@keyframes gl{0%,92%,100%{text-shadow:none;transform:none}93%{text-shadow:3px 0 #0ff,-3px 0 #f0f;transform:translateX(2px)}96%{text-shadow:-3px 0 #0ff,3px 0 #f0f;transform:translateX(-2px)}}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+.sub{color:var(--dim);margin:0 0 20px;font-size:.9rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+nav button{flex:1 1 56px;min-width:56px;background:var(--panel);color:var(--dim);border:1px solid var(--line);padding:10px 0;font:inherit;cursor:pointer}
+nav button.on{color:var(--acc);border-color:var(--acc)}
+nav button.done{color:var(--ok)}
+nav button:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);padding:18px}
+.tag{color:var(--acc);font-size:.85rem;margin:0}
+h2{font:700 1.2rem/1.3 Georgia,serif;margin:4px 0 12px}
+.cipher{background:var(--bg);border:1px dashed var(--line);padding:14px;margin:14px 0;overflow-x:auto;color:var(--acc);font-size:1.05rem;word-break:break-word;white-space:pre-wrap;line-height:1.9}
+.br{font-size:2rem;letter-spacing:.35em;line-height:1.6}
+.lat{font:italic 1.15rem/1.6 Georgia,serif;color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:14px}
+input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px;font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.go{background:var(--acc);color:#14110a;border:0;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+.ghost{background:none;border:0;color:var(--dim);text-decoration:underline;font:inherit;cursor:pointer;padding:12px 0 0}
+.msg{min-height:1.6em;margin:10px 0 0;font-size:.95rem}
+.ok{color:var(--ok)}.bad{color:var(--acc)}
+.hint{color:var(--dim);font-size:.9rem;margin-top:6px;word-break:break-word}
+.log{margin-top:22px;color:var(--dim);font-size:.85rem}
+.log b{color:var(--ok);font-weight:400}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>0BsERVAdoR ERROR 2,19</h1>
+<p class="sub">Conexión inestable. Ocho expedientes dañados. Repáralos en orden.</p>
+<nav id="nav" aria-label="Expedientes"></nav>
+<section class="card" id="card"></section>
+<p class="log" id="log"></p>
+<button class="ghost" id="reset" type="button">Reiniciar progreso</button>
+</main>
+<script>
+var BR="A=⠁ B=⠃ C=⠉ D=⠙ E=⠑ F=⠋ G=⠛ H=⠓ I=⠊ J=⠚ K=⠅ L=⠇ M=⠍ N=⠝ O=⠕ P=⠏ Q=⠟ R=⠗ S=⠎ T=⠞ U=⠥ V=⠧ W=⠺ X=⠭ Y=⠽ Z=⠵";
+var D=[
+{t:"Hexadecimal",i:"El sistema reporta un fallo en la memoria. Lee los bytes.",c:"46 41 4C 4C 4F",h:"Cada par de dígitos es una letra en ASCII. 41 es A, 42 es B, y así.",a:["fallo"],k:"FALLO"},
+{t:"Latín",i:"Una voz antigua se escucha entre el ruido.",c:"<span class='lat'>Quis custodiet ipsos custodes?</span>",h:"Significa: ¿Quién vigilará a los vigilantes? La clave es la última palabra en latín.",a:["custodes"],k:"CUSTODES"},
+{t:"Morse",i:"Una señal débil, casi apagada. Escucha lo que dice.",c:"...- .- -.-. .. ---",h:"El punto es corto y la raya es larga. El espacio separa las letras.",a:["vacio"],k:"VACIO"},
+{t:"Braille",i:"Alguien dejó puntos en relieve. Tócalos con los ojos.",c:"<span class='br'>⠑⠎⠏⠑⠚⠕</span>",h:BR,a:["espejo"],k:"ESPEJO"},
+{t:"Latín",i:"Un acertijo de los antiguos, otra vez.",c:"<span class='lat'>Volat sine alis, omnia vincit,\nnemo eum tenet. Quid est?</span>",h:"Vuela sin alas, todo lo vence, nadie lo atrapa. Puedes responder en latín o español.",a:["tempus","tiempo"],k:"TEMPUS"},
+{t:"Hexadecimal",i:"Otro bloque de memoria dañado. Esta palabra viene del latín.",c:"4C 55 4D 45 4E",h:"Es la palabra latina para luz, pero no es LUX.",a:["lumen","luz"],k:"LUMEN"},
+{t:"Braille",i:"Casi llegas al final del archivo. Lee la última orden.",c:"<span class='br'>⠋⠊⠝⠊⠎</span>",h:BR+". Es una palabra latina.",a:["finis","fin"],k:"FINIS"},
+{t:"Final",i:"Reuniste siete claves. Escríbelas en orden, separadas por espacios.",c:"ERROR 2,19\nreparación pendiente.",h:"Las claves de 007 a 013, en orden.",a:["fallo custodes vacio espejo tempus lumen finis"],k:""}
+];
+var N=D.length,n=0,cur=0;
+try{n=Math.min(N,parseInt(localStorage.getItem("obs219"))||0)}catch(e){}
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function save(){try{localStorage.setItem("obs219",n)}catch(e){}}
+function id(j){return String(7+j).padStart(3,"0")}
+var T=new Date(2026,11,28,0,0,0),tm;
+function tick(){clearTimeout(tm);var e=document.getElementById("cd");if(!e)return;var s=Math.floor((T-new Date())/1000);if(s<=0){e.textContent="Ya llegó.";return}var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;e.textContent=d+"d "+h+"h "+m+"m "+x+"s";tm=setTimeout(tick,1000)}
+function nav(){var h="";for(var j=0;j<N;j++){var l=j>n;h+='<button type="button" data-j="'+j+'" class="'+(j==cur?"on ":"")+(j<n?"done":"")+'"'+(l?" disabled":"")+'>'+(l?"🔒":id(j))+'</button>'}
+document.getElementById("nav").innerHTML=h;
+document.getElementById("log").innerHTML=n?"Claves recuperadas: "+D.slice(0,Math.min(n,N-1)).map(function(d){return "<b>"+d.k+"</b>"}).join(", "):""}
+function show(j){cur=j;var d=D[j];
+if(j==N-1&&n>=N){document.getElementById("card").innerHTML='<p class="tag">Expediente 014 · Resuelto</p><h2>ERROR 2,19 corregido</h2><p>El sistema vuelve a funcionar. Pero algo se acerca.</p><div class="cipher" id="cd" style="text-align:center;font-size:1.4rem"></div><p class="hint">Cuenta regresiva: 28/12/26</p>';nav();tick();return}
+var done=j<n;
+document.getElementById("card").innerHTML='<p class="tag">Expediente '+id(j)+' · '+d.t+(done?" · Resuelto":"")+'</p><h2>'+d.i+'</h2><div class="cipher">'+d.c+'</div>'+
+'<div class="row"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la clave" aria-label="Clave"'+(done?' value="'+d.k+'"':"")+'><button class="go" id="ok" type="button">Probar</button></div><p class="msg" id="msg"></p><button class="ghost" id="hb" type="button">Ver pista</button><p class="hint" id="hint"></p>';
+document.getElementById("ok").onclick=chk;
+document.getElementById("ans").onkeydown=function(e){if(e.key==="Enter")chk()};
+document.getElementById("hb").onclick=function(){document.getElementById("hint").textContent=d.h};
+nav()}
+function chk(){var d=D[cur],v=norm(document.getElementById("ans").value),m=document.getElementById("msg");
+var good=v&&d.a.some(function(x){return norm(x)===v});
+if(good){m.className="msg ok";if(cur==n){n++;save()}
+if(cur<N-1){m.textContent="Expediente reparado. Siguiente: "+id(cur+1)+".";nav();setTimeout(function(){show(cur+1)},1200)}else{show(N-1)}}
+else{m.className="msg bad";m.textContent="Error. Clave incorrecta. Revisa los datos.";var c=document.getElementById("card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}}
+document.getElementById("nav").onclick=function(e){var b=e.target.closest("button");if(b&&!b.disabled)show(+b.dataset.j)};
+document.getElementById("reset").onclick=function(){n=0;save();show(0)};
+show(Math.min(n,N-1));
+</script>
+</body>
+</html>
